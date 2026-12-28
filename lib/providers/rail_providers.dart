@@ -111,7 +111,7 @@ class ApiSettingsNotifier extends Notifier<ApiSettings> {
     final prefs = await SharedPreferences.getInstance();
     state = ApiSettings(
       useLiveApi: prefs.getBool(_kUseLive) ?? false,
-      baseUrl: prefs.getString(_kBaseUrl) ?? 'https://railradar.in/api/v1',
+      baseUrl: prefs.getString(_kBaseUrl) ?? 'https://api.railradar.in',
       apiKey: prefs.getString(_kApiKey) ?? '',
     );
   }
@@ -152,6 +152,7 @@ final filteredTrainsProvider = Provider<List<LiveTrain>>((ref) {
             t.template.category == TrainCategory.shatabdi ||
             t.template.category == TrainCategory.duronto)
         .toList(),
+    'LOCAL' => trains.where((t) => t.template.category == TrainCategory.suburban).toList(),
     'DELAYED' => trains.where((t) => t.delayMinutes > 10).toList(),
     _ => trains,
   };

@@ -6,7 +6,8 @@ enum TrainCategory {
   shatabdi('Shatabdi', 'SHT'),
   duronto('Duronto', 'DUR'),
   express('Superfast / Express', 'EXP'),
-  mail('Mail / Local', 'MAIL');
+  mail('Mail / Express', 'MAIL'),
+  suburban('Suburban / Local', 'LOCAL');
 
   const TrainCategory(this.label, this.shortCode);
   final String label;
@@ -162,7 +163,7 @@ class StationBoardEntry {
 class ApiSettings {
   const ApiSettings({
     this.useLiveApi = false,
-    this.baseUrl = 'https://railradar.in/api/v1',
+    this.baseUrl = 'https://api.railradar.in',
     this.apiKey = '',
   });
 

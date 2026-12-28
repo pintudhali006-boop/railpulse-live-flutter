@@ -136,6 +136,12 @@ class _StationBoardScreenState extends ConsumerState<StationBoardScreen> {
                     itemBuilder: (context, i) {
                       final entry = entries[i];
                       final train = entry.train;
+                      final schedMin =
+                          (train.template.startOffsetMinutes + entry.stop.arrivalMinutesFromStart) %
+                              (24 * 60);
+                      final estMin = (schedMin + train.delayMinutes) % (24 * 60);
+                      String fmt(int m) =>
+                          '${(m ~/ 60).toString().padLeft(2, '0')}:${(m % 60).toString().padLeft(2, '0')}';
                       final etaLabel = entry.minutesAway < 60
                           ? 'In ${entry.minutesAway}m'
                           : 'In ${entry.minutesAway ~/ 60}h ${entry.minutesAway % 60}m';
@@ -195,17 +201,28 @@ class _StationBoardScreenState extends ConsumerState<StationBoardScreen> {
                                 const SizedBox(height: 6),
                                 Row(
                                   children: [
-                                    const Icon(Icons.schedule_rounded, size: 14, color: RadarColors.textSecondary),
+                                    const Icon(Icons.schedule_rounded, size: 14, color: RadarColors.primary),
                                     const SizedBox(width: 4),
                                     Text(
-                                      etaLabel,
+                                      '${fmt(estMin)} ($etaLabel)',
                                       style: const TextStyle(
                                         color: RadarColors.textPrimary,
                                         fontWeight: FontWeight.w700,
                                         fontSize: 12.5,
                                       ),
                                     ),
-                                    const SizedBox(width: 12),
+                                    if (train.delayMinutes > 0) ...[
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        fmt(schedMin),
+                                        style: const TextStyle(
+                                          color: RadarColors.textSecondary,
+                                          fontSize: 11,
+                                          decoration: TextDecoration.lineThrough,
+                                        ),
+                                      ),
+                                    ],
+                                    const SizedBox(width: 10),
                                     Container(
                                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                                       decoration: BoxDecoration(

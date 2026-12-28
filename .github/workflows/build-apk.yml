@@ -47,10 +47,14 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: RailPulse Live v1.0.0 (APK)
+          tag_name: v1.1.0
+          name: RailPulse Live v1.1.0 (Local Trains + Clock Times)
           body: |
             Download `app-release.apk` below and install it on your Android phone.
 
-            > Currently runs in Built-in Live Simulation Mode (36 stations, 16 major trains). Switch to a live REST API in **More → Data Source & API Settings**.
+            What's new in v1.1.0:
+            - Added **Suburban / Local (EMU)** trains for Kolkata (Sealdah/Howrah), Mumbai, Chennai, and Delhi
+            - Added **Local / EMU** filter chip on Radar Map
+            - Added exact **clock times (`HH:mm`)** with scheduled strike-through on Station Board
+            - Updated API config to official `https://api.railradar.in` (`Authorization: Bearer`)
           files: build/app/outputs/flutter-apk/app-release.apk

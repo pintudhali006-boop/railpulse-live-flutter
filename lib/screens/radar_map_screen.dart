@@ -306,6 +306,7 @@ class _RadarMapScreenState extends ConsumerState<RadarMapScreen> {
                     children: [
                       for (final item in const [
                         ('ALL', 'All Trains'),
+                        ('LOCAL', 'Local / EMU'),
                         ('VB', 'Vande Bharat'),
                         ('RAJ', 'Rajdhani'),
                         ('EXP', 'Express'),

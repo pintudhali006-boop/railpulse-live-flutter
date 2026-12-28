@@ -65,6 +65,7 @@ class TrainCategoryChip extends StatelessWidget {
       TrainCategory.duronto => const Color(0xFF34D399),
       TrainCategory.express => const Color(0xFF60A5FA),
       TrainCategory.mail => const Color(0xFFFBBF24),
+      TrainCategory.suburban => const Color(0xFF22C55E),
     };
 
     return Container(

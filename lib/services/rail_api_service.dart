@@ -23,10 +23,11 @@ class RailApiService {
     }
     try {
       final response = await _dio.get<dynamic>(
-        '${settings.baseUrl.replaceAll(RegExp(r'/$'), '')}/trains/12301',
+        '${settings.baseUrl.replaceAll(RegExp(r'/$'), '')}/v1/trains/12301/live',
         options: Options(
           headers: {
-            if (settings.apiKey.trim().isNotEmpty) 'x-api-key': settings.apiKey.trim(),
+            if (settings.apiKey.trim().isNotEmpty)
+              'Authorization': 'Bearer ${settings.apiKey.trim()}',
             'Accept': 'application/json',
           },
         ),

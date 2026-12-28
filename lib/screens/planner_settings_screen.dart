@@ -249,7 +249,7 @@ class _PlannerSettingsScreenState extends ConsumerState<PlannerSettingsScreen> {
                     controller: _baseUrlController,
                     decoration: const InputDecoration(
                       labelText: 'API Base URL',
-                      hintText: 'https://railradar.in/api/v1',
+                      hintText: 'https://api.railradar.in',
                       prefixIcon: Icon(Icons.link_rounded, size: 18),
                     ),
                   ),
@@ -259,7 +259,7 @@ class _PlannerSettingsScreenState extends ConsumerState<PlannerSettingsScreen> {
                     obscureText: true,
                     decoration: const InputDecoration(
                       labelText: 'API Key (Optional for Demo)',
-                      hintText: 'Paste x-api-key here',
+                      hintText: 'Paste Bearer token from railradar.in/docs',
                       prefixIcon: Icon(Icons.key_rounded, size: 18),
                     ),
                   ),
